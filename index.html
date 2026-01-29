@@ -1,0 +1,463 @@
+<!-- 1763987032084 -->
+<!DOCTYPE html>
+<html lang="en-us">
+<head>
+    <script src="./patch/_cloner-v3-36.js"></script>
+<script src="./patch/_cloner-monitor-v1-9.js?/gamemonetize=tyronegames/stickman-soccer-unblocked=stickman-soccer/"></script>
+<script src="./patch/gamemonetize/_cloner.js"></script>
+
+ 
+	<meta charset="utf-8">
+	<meta http-equiv="Content-Type" content="text/html; charset=utf-8">	
+	<title>Stickman Soccer </title>
+	
+
+
+	
+  
+	
+<style>
+		html,
+		
+		
+		
+		
+		
+		
+		
+		#body {
+			
+			
+			background-color:#29292D;
+            
+			
+			
+			width: 100%;
+			height: 100%;
+			overflow: visible;
+			padding: 0;
+			margin: 0;
+			text-align: center;
+			
+		
+			
+		}
+         #background {
+			
+			
+			background-color:#29292D;
+            
+			background-image: url("TemplateData/bg.png");
+			filter: blur(15px);
+           -webkit-filter: blur(15px);
+			background-repeat: no-repeat;
+            background-size: contain;
+			background-position: center; /* Center the image */
+			
+			width: 100%;
+			height: 100%;
+			overflow: visible;
+			  position: absolute;
+			
+					
+		}
+		
+		#background2 {
+			
+			
+										
+				background-color:#29292D;
+            
+			background-image: url("TemplateData/bg2.png");
+		
+			background-repeat: no-repeat;
+            background-size: contain;
+			background-position: center; /* Center the image */
+			
+			width: 100%;
+			height: 100%;
+			overflow: visible;
+			  position: absolute;
+					
+		}
+		div#gameContainer {
+			background: transparent !important;
+			
+			position: absolute;
+
+
+
+		}
+
+		div#gameContainer canvas {
+			position: absolute;
+			background-image: url("TemplateData/bg.png");
+			background-repeat: no-repeat;
+            background-size: 100% 100%;
+		}
+
+		div#gameContainer[data-pixelated='true'] canvas {
+			image-rendering: optimizeSpeed;
+			image-rendering: -webkit-crisp-edges;
+			image-rendering: -moz-crisp-edges;
+			image-rendering: -o-crisp-edges;
+			image-rendering: crisp-edges;
+			image-rendering: -webkit-optimize-contrast;
+			image-rendering: optimize-contrast;
+			image-rendering: pixelated;
+			-ms-interpolation-mode: nearest-neighbor;
+		}
+		
+		
+button{
+   	
+	
+	background:#ff0000;
+	color:white;
+	
+	 position: absolute;
+     left: 50%;
+     top: 80%;
+     transform: translate(-50%, -50%);
+	 width: 30%;
+     height: 15%;
+	 
+	 border: 1px solid black;
+    border-radius: 75px;
+	
+	
+	
+	
+	
+	line-height: calc(1.3em + (1.5 - 1.2) * ((100vw - 300px)/(1600 - 300)));
+    text-align: center;
+	font-weight: bold;
+    font-family:cursive;
+
+	
+	
+	 
+}
+@media screen and (min-width: 620px) {
+     button{
+          font-size: calc(40px + (26 - 14) * ((100vw - 300px) / (1600 - 300)));
+           }
+	} 
+#game-pre{
+   	
+	 		
+	 position: absolute;
+     left: 50%;
+     top: 40%;
+     transform: translate(-50%, -50%);
+	 width: 50%;
+     height: 45%;
+	 
+	 border: 1px solid black;
+    border-radius: 15px;
+	
+	
+	
+		
+	 
+}		
+		
+		
+		
+		
+		
+	#custom-logo, #custom-loader {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+
+   #custom-logo {
+    position: absolute;
+    background-image: url('TemplateData/AYN-GAMES.png');
+    background-size: contain;
+    background-repeat: no-repeat;
+    margin-top: -10%;
+
+    width: 50%;
+    height: 50%;
+     }
+		
+		
+	#custom-loader {
+    margin-top: 25%;
+    width: 80%;
+    height: 7%;
+	border: 1px solid black;
+    border-radius: 25px;
+    background: lightgray;
+    box-shadow: 0px 0px 25px 5px black;
+}
+
+#custom-loader .fill {
+    width: 100%;
+    height: 100%;
+    background: red;
+	
+	
+	
+	background-image: url('TemplateData/progressFull.gif');
+    background-size: 99%;
+  
+	
+	border: 1px solid black;
+    border-radius: 25px;
+}
+
+#custom-loader .label {
+    position: relative;
+     margin-top: -4.2%;
+    font-size: calc(14px + (26 - 14) * ((100vw - 300px) / (1600 - 300)));
+	line-height: calc(1.2em + (1.5 - 1.2) * ((100vw - 300px)/(1600 - 300)));
+    text-align: center;
+	font-weight: bold;
+    font-family: cursive;
+}
+
+
+
+
+				
+	</style>
+</head>
+
+<body onload="onResize();">
+  
+   <div id="background" ></div> 
+   
+   <div id="background2" hidden></div>
+    
+   <div id="game-pre">
+      <video autoplay muted loop class="video" style="border-radius: 15px;height: 100%; width: 100%; filter: drop-shadow(rgba(0, 0, 0, 0.5) 0px 2px 4px); position: relative; z-index: 1; object-fit: cover;"><source src="TemplateData/gamePreVideo.mp4" type="video/mp4">
+      </video>
+   
+   </div> 
+   
+	<button id='loadbutton' value='load'>PLAY</button>		
+	<div id="custom-logo" hidden></div> 
+	<div id="custom-loader" hidden>
+      <div class="fill"></div>
+      <div class="label"></div>
+    </div>
+	<canvas id="gameContainer"> </canvas>	
+	
+	
+	
+	
+	<script src="Build/7-SS.loader.js"></script>
+	
+	<script>	 
+          
+     
+     var isMobile1 = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+        if (isMobile1) 
+	    {
+			  document.getElementById('loadbutton').addEventListener('click', function () {
+     document.getElementById("loadbutton").disabled = true;
+     document.getElementById("loadbutton").style.display = "none";
+     
+	 document.getElementById("background").style.display = "none";
+	 document.getElementById("background2").style.display = "block";
+	  
+     document.getElementById('custom-logo').style.display = "block";
+     document.getElementById('custom-loader').style.display = "block";
+	 
+	 document.getElementById("game-pre").style.top=50+"%";
+
+		
+	 document.getElementById("custom-loader").style.top=35+"%";
+			 
+	
+	
+	 devamke(); 
+		 		 
+		 
+		 
+      });
+	    }
+		else
+		{
+		 document.getElementById("loadbutton").disabled = true;
+     document.getElementById("loadbutton").style.display = "none";
+     
+	 document.getElementById("background").style.display = "none";
+	 document.getElementById("background2").style.display = "block";
+	  
+     document.getElementById('custom-logo').style.display = "block";
+     document.getElementById('custom-loader').style.display = "block";
+	 
+	 document.getElementById("game-pre").style.top=50+"%";
+
+				
+	 devamke(); 
+		
+		}
+	 
+			 
+				
+	
+				  	
+
+				
+				
+				
+				
+		 function devamke() {
+            
+			
+			
+			
+			
+         var isMobile2 = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+             if (isMobile2) {
+                   var elem = document.body;
+                       elem.webkitRequestFullscreen();
+                       if (elem.requestFullscreen) {
+                       elem.requestFullscreen();
+					   screen.orientation.lock("landscape-primary");
+                       } else if (elem.msRequestFullscreen) {
+                       elem.msRequestFullscreen();
+					   screen.msLockOrientation.lock("landscape-primary");
+                       } else if (elem.mozRequestFullScreen) {
+                       elem.mozRequestFullScreen();
+					   screen.mozLockOrientation.lock("landscape-primary");
+                        } else if (elem.webkitRequestFullscreen) {
+                       elem.webkitRequestFullscreen();
+					   screen.orientation.lock("landscape-primary");
+                        }
+						
+						
+					
+              }
+			
+			
+			 
+			 			 
+			 
+			  var buildUrl = "Build";
+              var loaderUrl = buildUrl + "/7-SS.loader.js";
+              var config = {
+                              dataUrl: "Build/7-SS.data.unityweb",
+             frameworkUrl: "Build/7-SS.framework.js.unityweb",
+             codeUrl: "Build/7-SS.wasm.unityweb",
+             streamingAssetsUrl: "StreamingAssets",
+             companyName: "AYN Games",
+             productName: "Stickman Soccer",
+             productVersion: "1",
+             //matchWebGLToCanvasSize: false, // Uncomment this to separately control WebGL canvas render size and DOM element size.
+              //devicePixelRatio: 1, // Uncomment this to override low DPI rendering on high DPI displays.
+               };
+			 var canvas = document.querySelector("#gameContainer");
+						
+						        					 
+			 var script = document.createElement("script");
+             script.src = loaderUrl;
+             script.onload = () => {
+             createUnityInstance(canvas, config, (progress) => {
+			
+             if (progress == 1) {
+                    document.getElementById('custom-logo').style.display = "none";
+                    document.getElementById('custom-loader').style.display = "none";
+					
+					
+					document.getElementById("background2").style.display = "none";
+					document.getElementById("game-pre").style.display = "none";
+                 }
+				 else {
+				 
+				  
+				 
+                   
+					
+					setLoaderProgressTo(progress);
+					
+					
+					
+					
+                 }
+                }).then((unityInstance) => {
+				
+				
+				
+                 
+                }).catch((message) => {
+                    alert(message);
+                });
+            };
+			  document.body.appendChild(script);
+			
+	    }	
+				
+			function setLoaderProgressTo(value)
+            {
+               const fill = document.getElementsByClassName("fill")[0];
+               const fillText = document.getElementsByClassName("label")[0];
+
+               var isMobile4 = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+               if (isMobile4) {
+ 
+ 
+ 
+ 
+                }
+              else{
+	                fill.animate(
+                    [
+                       { width: (value * 100) + "%" }
+                       ],
+                    {
+                       duration: 300,
+                       fill: "forwards"
+                       }
+                    );
+                 }             
+               fillText.textContent = (value * 100).toFixed() + "%";
+            }	
+				
+				
+				
+				
+				
+		
+		function onResize() {
+			var container = document.querySelector("#gameContainer");
+			var w;
+			var h;
+
+			if (true) {
+				w = window.innerWidth;
+				h = window.innerHeight;
+				
+              
+          
+
+
+				var r = 720 / 1280;
+
+				if (w * r > window.innerHeight) {
+					w = Math.min(w, Math.ceil(h / r));
+				}
+				h = Math.floor(w * r);
+			} else {
+				w = 1280;
+				h = 720;
+			}
+
+			container.style.width    = (w) + "px";
+			container.style.height   = (h) + "px";
+			container.style.top      = Math.floor((window.innerHeight - h) / 2) + "px";
+			container.style.left     = Math.floor((window.innerWidth - w) / 2) + "px";
+		}
+		window.addEventListener('resize', onResize);
+	
+    </script>
+</body>
+
+</html>
